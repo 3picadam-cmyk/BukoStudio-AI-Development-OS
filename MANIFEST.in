@@ -1,0 +1,7 @@
+include CONTRIBUTING.md SECURITY.md
+recursive-include docs *.md
+recursive-include examples *.md *.canvas *.html .buko-memory
+recursive-include integrations *.md
+recursive-include scripts *.py
+recursive-include tests *.py
+include .github/workflows/ci.yml

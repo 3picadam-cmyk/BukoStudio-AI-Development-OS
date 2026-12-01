@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project memory map · BukoStudio</title>
+<style>
+:root {color-scheme:dark;--bg:#101c21;--card:#192a30;--line:#456369;--mint:#94dfc0}
+* {box-sizing:border-box}
+body {margin:0;background:var(--bg);color:#edf2ea;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main {max-width:64rem;margin:auto;padding:clamp(18px,5vw,60px)}
+header {border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:28px}
+h1 {font:normal clamp(2.2rem,7vw,4.6rem)/1 Georgia,serif;margin:0 0 24px}
+.toolbar {display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+input,button {font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px}
+input {min-width:12rem;flex:1} button,summary {cursor:pointer}
+:focus-visible {outline:2px solid var(--mint);outline-offset:3px}
+ul {list-style:none;margin:0;padding:0}
+li {position:relative;margin:10px 0}
+li ul {padding-left:clamp(12px,3vw,34px);margin-left:12px;border-left:1px solid var(--line)}
+li li:before {content:"";position:absolute;left:calc(-1 * clamp(12px,3vw,34px));top:23px;width:clamp(12px,3vw,34px);border-top:1px solid var(--line)}
+article,summary {background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 16px}
+summary {list-style-position:inside} summary::marker {color:var(--mint)}
+.key {font:12px/1.4 Consolas,monospace;color:var(--mint);overflow-wrap:anywhere}
+strong {display:block;font-size:1.15rem;font-weight:600;overflow-wrap:anywhere}
+code {display:block;font:12px/1.5 Consolas,monospace;color:#b7c9cb;overflow-wrap:anywhere}
+details>code {margin:5px 12px}
+#status {color:var(--mint);font-size:.9rem}
+[hidden] {display:none!important}
+</style>
+<main>
+<header><h1>Project memory map</h1>
+<div class="toolbar">
+<input id="find" type="search" aria-label="Find a branch" placeholder="Find a branch">
+<button id="expand" type="button">Expand all</button>
+<button id="collapse" type="button">Collapse all</button>
+<output id="status" aria-live="polite"></output>
+</div></header>
+<ul id="tree"><li><details open><summary><span class="key">Project</span><strong>Map Room</strong></summary><code>Project.md</code><ul><li><details open><summary><span class="key">navigation</span><strong>Navigation</strong></summary><code>Branches/navigation/Project.md</code><ul><li><article><span class="key">navigation/keyboard</span><strong>Keyboard movement</strong><code>Branches/navigation/Branches/keyboard/Project.md</code></article></li><li><article><span class="key">navigation/touch</span><strong>Touch controls</strong><code>Branches/navigation/Branches/touch/Project.md</code></article></li></ul></details></li><li><details open><summary><span class="key">offline</span><strong>Offline workshop</strong></summary><code>Branches/offline/Project.md</code><ul><li><article><span class="key">offline/tiles</span><strong>Tile bundle</strong><code>Branches/offline/Branches/tiles/Project.md</code></article></li></ul></details></li></ul></details></li></ul>
+</main>
+<script>
+const tree = document.querySelector('#tree');
+const items = [...tree.querySelectorAll('li')];
+const groups = [...tree.querySelectorAll('details')];
+const field = document.querySelector('#find');
+function filterTree() {
+  const term = field.value.trim().toLowerCase();
+  let count = 0;
+  for (const item of [...items].reverse()) {
+    const label = item.querySelector('summary,article');
+    const match = label.textContent.toLowerCase().includes(term);
+    if (match) count++;
+    const descendants = item.querySelectorAll(':scope > details > ul > li');
+    item.hidden = !(match || [...descendants].some(child => !child.hidden));
+    if (term && !item.hidden && item.firstElementChild.tagName === 'DETAILS') item.firstElementChild.open = true;
+  }
+  document.querySelector('#status').textContent = term ? count + ' matches' : items.length + ' nodes';
+}
+function setExpanded(open) {
+  field.value = '';
+  filterTree();
+  for (const group of groups) group.open = open;
+}
+field.addEventListener('input', filterTree);
+document.querySelector('#expand').addEventListener('click', () => setExpanded(true));
+document.querySelector('#collapse').addEventListener('click', () => setExpanded(false));
+filterTree();
+</script>
+</html>

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bukostudio-ai-development-os"
+version = "0.2.0"
+description = "Plain Markdown project memory and bounded handoffs for developers and coding agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "BukoStudio"}]
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.30,<2"]
+
+[project.scripts]
+buko-memory = "bukostudio.cli:main"
+buko-memory-mcp = "bukostudio.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+bukostudio = ["map.html"]

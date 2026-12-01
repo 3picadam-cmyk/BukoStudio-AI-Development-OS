@@ -1,0 +1,95 @@
+{
+  "nodes": [
+    {
+      "id": "775534d324f61d8524fbf22b",
+      "type": "file",
+      "file": "Branches/navigation/Branches/keyboard/Project.md",
+      "x": 880,
+      "y": 0,
+      "width": 340,
+      "height": 175
+    },
+    {
+      "id": "f8b4cd57b176bad142429f09",
+      "type": "file",
+      "file": "Branches/navigation/Branches/touch/Project.md",
+      "x": 880,
+      "y": 240,
+      "width": 340,
+      "height": 175
+    },
+    {
+      "id": "d70d5a7909ed5910fbc67667",
+      "type": "file",
+      "file": "Branches/navigation/Project.md",
+      "x": 440,
+      "y": 120,
+      "width": 340,
+      "height": 175
+    },
+    {
+      "id": "bd12cbe5a5c8b22f4c6fff34",
+      "type": "file",
+      "file": "Branches/offline/Branches/tiles/Project.md",
+      "x": 880,
+      "y": 480,
+      "width": 340,
+      "height": 175
+    },
+    {
+      "id": "8e2c7ac508139a02af859de6",
+      "type": "file",
+      "file": "Branches/offline/Project.md",
+      "x": 440,
+      "y": 480,
+      "width": 340,
+      "height": 175
+    },
+    {
+      "id": "e3b0c44298fc1c149afbf4c8",
+      "type": "file",
+      "file": "Project.md",
+      "x": 0,
+      "y": 300,
+      "width": 340,
+      "height": 175
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-775534d324f61d8524fbf22b",
+      "fromNode": "d70d5a7909ed5910fbc67667",
+      "toNode": "775534d324f61d8524fbf22b",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-f8b4cd57b176bad142429f09",
+      "fromNode": "d70d5a7909ed5910fbc67667",
+      "toNode": "f8b4cd57b176bad142429f09",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-d70d5a7909ed5910fbc67667",
+      "fromNode": "e3b0c44298fc1c149afbf4c8",
+      "toNode": "d70d5a7909ed5910fbc67667",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-bd12cbe5a5c8b22f4c6fff34",
+      "fromNode": "8e2c7ac508139a02af859de6",
+      "toNode": "bd12cbe5a5c8b22f4c6fff34",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-8e2c7ac508139a02af859de6",
+      "fromNode": "e3b0c44298fc1c149afbf4c8",
+      "toNode": "8e2c7ac508139a02af859de6",
+      "fromSide": "right",
+      "toSide": "left"
+    }
+  ]
+}
