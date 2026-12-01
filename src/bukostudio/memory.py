@@ -4,7 +4,7 @@ import os
 import re
 import stat
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 
@@ -110,6 +110,17 @@ def _record(directory: Path, collection: str, heading: str, sections: list[tuple
         f"# {_field(heading)}\n\n{now.isoformat(timespec='seconds')} · [Project](../Project.md)\n\n{body}"
     )
     folder = directory / collection
+    existing = _events(directory, collection)
+    if existing:
+        try:
+            latest = datetime.strptime(existing[0].name[:22], "%Y%m%dT%H%M%S%fZ").replace(tzinfo=timezone.utc)
+        except ValueError:
+            raise MemoryError(f"Invalid event filename: {existing[0].name}") from None
+        if latest >= now:
+            try:
+                now = latest + timedelta(microseconds=1)
+            except OverflowError:
+                raise MemoryError("The latest event timestamp cannot be advanced.") from None
     # The collection reader ignores temporary files. Publish a complete note in one rename.
     while True:
         target = folder / f"{now:%Y%m%dT%H%M%S%fZ}-{uuid.uuid4().hex[:12]}.md"
