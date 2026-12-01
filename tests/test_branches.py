@@ -31,7 +31,7 @@ class BranchTests(unittest.TestCase):
         self.assertNotIn("sibling-only phrase", memory.render_context(child))
         for other in (parent, self.root):
             self.assertNotIn("Test diagonal motion", memory.render_context(other))
-        self.assertEqual((child / "../../Project.md").resolve(), parent / "Project.md")
+        self.assertEqual((child / "../../Project.md").resolve(), (parent / "Project.md").resolve())
 
     def test_legacy_memory_without_branches_maps_as_single_node(self):
         graph = json.loads(branches.render_map(self.root, "canvas"))
